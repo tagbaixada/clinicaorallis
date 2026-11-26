@@ -39,3 +39,24 @@
 @keyframes reviewFade{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
 @media(max-width:700px){.brand-logo{max-height:35px;max-width:142px}.brand-footer .brand-logo{max-width:142px}.testimonial-viewport{min-height:250px}.testimonial-slide{min-height:250px;padding:21px}.testimonial-slide blockquote{font-size:17px;margin:18px 0 21px}.testimonial-controls{gap:8px}.review-arrow{width:32px;height:32px}.review-progress{gap:3px}.review-progress-segment{height:3px}.review-autoplay-note{display:none}}
 @media(prefers-reduced-motion:reduce){.testimonial-slide{animation:none}}
+
+
+/* Ajustes de identidade visual conforme o manual da marca */
+h1,h2,.service-card h3,.testimonial-slide blockquote,.proof-number,.final-mark{font-family:Georgia,"Times New Roman",serif}
+.testimonial-carousel{max-width:800px}
+.testimonial-slide{
+  background:#fff;
+  border:1px solid rgba(43,48,41,.07);
+  border-radius:16px;
+  padding:clamp(24px,4.5vw,42px);
+  min-height:230px;
+  box-shadow:0 8px 28px rgba(43,48,41,.055);
+}
+.testimonial-slide blockquote{font-size:clamp(16px,2vw,21px);line-height:1.55}
+.testimonial-slide .stars{color:#e0ad45;letter-spacing:1px}
+.testimonial-slide .review-avatar{background:#f1f2ed;border:1px solid #e5e8e0}
+.review-arrow{border-radius:50%}
+.review-progress-segment{border-radius:99px}
+@media(max-width:700px){
+  .testimonial-slide{min-height:250px;border-radius:14px;padding:23px}
+}
