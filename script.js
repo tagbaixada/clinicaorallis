@@ -53,22 +53,3 @@ if(carousel){
  }
  show(0);
 }
-
-// Animações discretas ao rolar e lazy loading das fotos de fundo.
-(()=>{
- const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
- const selectors=['.intro .section-label','.intro-grid','.intro-gallery','.services .section-label','.services .section-head','.service-card','.feature-image','.feature-content','.team-copy','.team-photos','.gallery-band .photo','.testimonials .section-label','.testimonial-head','.testimonial-carousel','.contact-top','.contact-details','.map-embed','.final-cta'];
- const items=[...new Set(selectors.flatMap(s=>[...document.querySelectorAll(s)]))];
- if(!reduce&&'IntersectionObserver' in window){
-  document.documentElement.classList.add('js-motion');
-  items.forEach((el,i)=>{el.classList.add('reveal-item');if(el.matches('.service-card,.intro-gallery .photo,.gallery-band .photo'))el.classList.add('reveal-delay-'+(i%3+1))});
-  const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('is-visible');observer.unobserve(entry.target)}}),{threshold:.12,rootMargin:'0px 0px -45px 0px'});
-  items.forEach(el=>observer.observe(el));
- }
- const photos=[...document.querySelectorAll('.photo')];
- const load=el=>{const value=getComputedStyle(el).getPropertyValue('--photo').trim();const path=value.startsWith('url(')?value.slice(4,-1).replace(/^['"]|['"]$/g,''):'';if(path)el.style.backgroundImage='url("'+path+'")'};
- if('IntersectionObserver' in window){
-  const imageObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){load(entry.target);imageObserver.unobserve(entry.target)}}),{rootMargin:'250px 0px'});
-  photos.forEach(el=>{if(el.closest('.hero'))load(el);else imageObserver.observe(el)});
- }else photos.forEach(load);
-})();
