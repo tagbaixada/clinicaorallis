@@ -201,3 +201,54 @@ html.js-motion .reveal-item.reveal-delay-3{transition-delay:.32s}
     overflow-wrap:anywhere;
   }
 }
+
+
+/* Correção definitiva dos elementos visuais do rodapé */
+.footer .brand-footer .brand-logo{
+  display:block;
+  width:auto !important;
+  height:auto !important;
+  max-width:132px !important;
+  max-height:32px !important;
+  object-fit:contain;
+  flex:0 1 auto;
+}
+.footer .instagram-link{
+  display:inline-flex;
+  align-items:center;
+  width:auto;
+  max-width:100%;
+}
+.footer .instagram-link svg{
+  display:block;
+  width:16px !important;
+  height:16px !important;
+  min-width:16px;
+  max-width:16px;
+  flex:0 0 16px;
+}
+@media(max-width:700px){
+  .footer{
+    width:100%;
+    max-width:100vw;
+    padding:24px 20px 18px !important;
+    gap:18px !important;
+  }
+  .footer .brand-footer .brand-logo{
+    width:auto !important;
+    max-width:108px !important;
+    max-height:26px !important;
+  }
+  .footer .instagram-link svg{
+    width:15px !important;
+    height:15px !important;
+    min-width:15px;
+    max-width:15px;
+    flex-basis:15px;
+  }
+  .footer .instagram-link{
+    gap:7px;
+    font-size:9px;
+  }
+  .footer .footer-brand-column p{font-size:8px}
+}
