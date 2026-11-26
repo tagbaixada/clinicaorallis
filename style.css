@@ -242,3 +242,11 @@ h1,h2,.service-card h3,.testimonial-slide blockquote,.proof-number,.final-mark{f
   }
   .footer .footer-brand-column p{font-size:8px}
 }
+
+
+/* Rodapé: wordmark tipográfico e Instagram sem imagens/SVG */
+.footer .footer-wordmark{display:inline-flex;flex-direction:column;align-items:flex-start;gap:4px;max-width:100%;color:#e4e5dc;font-family:Georgia,"Times New Roman",serif;font-size:25px;line-height:1;letter-spacing:.12em;font-weight:600}
+.footer .footer-wordmark small{display:block;font-family:Montserrat,Arial,sans-serif;font-size:7px;line-height:1.4;letter-spacing:.12em;font-weight:500;color:#d2d3c9}
+.footer .instagram-link{display:inline-flex;align-items:center;gap:8px;width:max-content;max-width:100%;font-family:Montserrat,Arial,sans-serif;font-size:10px;line-height:1.4}
+.footer .instagram-glyph{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;flex:0 0 18px;font-family:Arial,sans-serif;font-size:22px;line-height:18px;font-weight:400}
+@media(max-width:700px){.footer .footer-wordmark{font-size:23px}.footer .footer-wordmark small{font-size:7px}.footer .instagram-link{font-size:10px}.footer .instagram-glyph{width:17px;height:17px;flex-basis:17px;font-size:21px}}
