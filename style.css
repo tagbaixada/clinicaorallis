@@ -60,3 +60,35 @@ h1,h2,.service-card h3,.testimonial-slide blockquote,.proof-number,.final-mark{f
 @media(max-width:700px){
   .testimonial-slide{min-height:250px;border-radius:14px;padding:23px}
 }
+
+
+/* Rodapé com NAP e redes sociais organizados */
+.footer{
+  display:grid;
+  grid-template-columns:1fr 1.5fr .8fr;
+  align-items:start;
+  gap:28px;
+  padding:34px 7vw 18px;
+}
+.footer-brand-column p{font-size:8px;color:#d2d3c9;letter-spacing:.06em;margin:10px 0 0}
+.footer-nap{font-size:9px;line-height:1.8;color:#e4e5dc}
+.footer-nap strong{font-size:10px;font-weight:600}
+.footer-nap address{font-style:normal;margin:7px 0;color:#d2d3c9}
+.footer-nap a{color:#e4e5dc;text-decoration:underline;text-underline-offset:3px}
+.footer-social{display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+.instagram-link{display:inline-flex;align-items:center;gap:9px;color:#e4e5dc;font-size:9px}
+.instagram-link svg{width:20px;height:20px}
+.footer-social>small{font-size:8px;line-height:1.7;color:#d2d3c9}
+.footer-bottom{grid-column:1/-1;border-top:1px solid rgba(228,229,220,.2);padding-top:13px;display:flex;justify-content:space-between;gap:15px}
+.footer-bottom small{font-size:8px;color:#d2d3c9}
+.final-logo{display:block;width:min(210px,55vw);max-height:75px;object-fit:contain;margin:0 auto 18px}
+.floating-wa svg{width:27px;height:27px;display:block}
+.floating-wa{background:#25D366;color:#fff}
+.floating-wa:hover{background:#1da851}
+@media(max-width:700px){
+ .footer{grid-template-columns:1fr;gap:22px;padding:28px 6vw 18px}
+ .footer-bottom{flex-direction:column;gap:7px}
+ .footer-brand-column .brand-logo{max-width:160px}
+ .footer-social{gap:8px}
+ .final-logo{max-height:62px;margin-bottom:14px}
+}
