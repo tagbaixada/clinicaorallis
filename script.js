@@ -8,3 +8,48 @@ if(menuButton&&menu){
  document.addEventListener('click',e=>{if(menu.classList.contains('open')&&!menu.contains(e.target)&&!menuButton.contains(e.target))closeMenu()});
 }
 document.querySelectorAll('a[href^="https://wa.me/"]').forEach(a=>{a.target='_blank';a.rel='noopener noreferrer'});
+
+// Official brand logo: show image only if it loads, otherwise keep the text lockup.
+document.querySelectorAll('.brand-logo').forEach(img=>{
+ img.addEventListener('load',()=>img.classList.add('logo-ready'));
+ img.addEventListener('error',()=>img.classList.remove('logo-ready'));
+ if(img.complete&&img.naturalWidth>0)img.classList.add('logo-ready');
+});
+
+// Testimonial slider: auto-advance, progress segments, arrow and keyboard support.
+const carousel=document.querySelector('.testimonial-carousel');
+if(carousel){
+ const slides=[...carousel.querySelectorAll('.testimonial-slide')];
+ const segments=[...carousel.querySelectorAll('.review-progress-segment')];
+ const prev=carousel.querySelector('.review-prev');
+ const next=carousel.querySelector('.review-next');
+ const currentCounter=document.getElementById('review-current');
+ const duration=6500;
+ const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ let current=0, elapsed=0, lastTick=0, paused=false, tickId=null;
+ function show(index){
+  current=(index+slides.length)%slides.length;
+  elapsed=0;
+  slides.forEach((slide,i)=>{const active=i===current;slide.classList.toggle('active',active);slide.hidden=!active;slide.setAttribute('aria-hidden',String(!active))});
+  segments.forEach((segment,i)=>{segment.classList.toggle('active',i===current);segment.classList.toggle('completed',i<current);segment.setAttribute('aria-current',i===current?'true':'false');const fill=segment.querySelector('.segment-fill');if(fill)fill.style.width=i<current?'100%':'0%'});
+  if(currentCounter)currentCounter.textContent=String(current+1).padStart(2,'0');
+ }
+ function goNext(){show(current+1)}
+ function goPrev(){show(current-1)}
+ if(prev)prev.addEventListener('click',goPrev);
+ if(next)next.addEventListener('click',goNext);
+ segments.forEach((segment,i)=>segment.addEventListener('click',()=>show(i)));
+ carousel.addEventListener('mouseenter',()=>paused=true);
+ carousel.addEventListener('mouseleave',()=>paused=false);
+ carousel.addEventListener('focusin',()=>paused=true);
+ carousel.addEventListener('focusout',e=>{if(!carousel.contains(e.relatedTarget))paused=false});
+ document.addEventListener('visibilitychange',()=>{paused=document.hidden});
+ if(!reducedMotion){
+  lastTick=performance.now();
+  tickId=window.setInterval(()=>{
+   const now=performance.now(),delta=now-lastTick;lastTick=now;
+   if(!paused){elapsed+=delta;const activeFill=segments[current]?.querySelector('.segment-fill');if(activeFill)activeFill.style.width=Math.min(100,elapsed/duration*100)+'%';if(elapsed>=duration)goNext()}
+  },50);
+ }
+ show(0);
+}
