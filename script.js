@@ -66,7 +66,7 @@ if(carousel){
   items.forEach(el=>observer.observe(el));
  }
  const photos=[...document.querySelectorAll('.photo')];
- const load=el=>{const value=getComputedStyle(el).getPropertyValue('--photo').trim();const match=value.match(/^url\\((['"]?)(.*?)\\1\\)$/);if(match)el.style.backgroundImage='url("'+match[2]+'")'};
+ const load=el=>{const value=getComputedStyle(el).getPropertyValue('--photo').trim();const path=value.startsWith('url(')?value.slice(4,-1).replace(/^['"]|['"]$/g,''):'';if(path)el.style.backgroundImage='url("'+path+'")'};
  if('IntersectionObserver' in window){
   const imageObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){load(entry.target);imageObserver.unobserve(entry.target)}}),{rootMargin:'250px 0px'});
   photos.forEach(el=>{if(el.closest('.hero'))load(el);else imageObserver.observe(el)});
