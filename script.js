@@ -57,44 +57,32 @@ document.querySelectorAll('.brand-logo').forEach(img=>{
  if(img.complete&&img.naturalWidth>0)img.classList.add('logo-ready');
 });
 
-// Testimonial slider: auto-advance, progress segments, arrow and keyboard support.
+// Patient reviews: horizontal multi-card carousel with touch, arrows and gentle auto-scroll.
 const carousel=document.querySelector('.testimonial-carousel');
 if(carousel){
+ const viewport=carousel.querySelector('.testimonial-viewport');
  const slides=[...carousel.querySelectorAll('.testimonial-slide')];
- const segments=[...carousel.querySelectorAll('.review-progress-segment')];
  const prev=carousel.querySelector('.review-prev');
  const next=carousel.querySelector('.review-next');
- const currentCounter=document.getElementById('review-current');
- const duration=6500;
  const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
- let current=0, elapsed=0, lastTick=0, paused=false, tickId=null;
- function show(index){
-  current=(index+slides.length)%slides.length;
-  elapsed=0;
-  slides.forEach((slide,i)=>{const active=i===current;slide.classList.toggle('active',active);slide.hidden=!active;slide.setAttribute('aria-hidden',String(!active))});
-  segments.forEach((segment,i)=>{segment.classList.toggle('active',i===current);segment.classList.toggle('completed',i<current);segment.setAttribute('aria-current',i===current?'true':'false');const fill=segment.querySelector('.segment-fill');if(fill)fill.style.width=i<current?'100%':'0%'});
-  if(currentCounter)currentCounter.textContent=String(current+1).padStart(2,'0');
- }
- function goNext(){show(current+1)}
- function goPrev(){show(current-1)}
- if(prev)prev.addEventListener('click',goPrev);
- if(next)next.addEventListener('click',goNext);
- segments.forEach((segment,i)=>segment.addEventListener('click',()=>show(i)));
+ let paused=false, autoTimer=null;
+ const step=()=>{const card=slides[0];if(!card)return card?.getBoundingClientRect().width||0;const style=getComputedStyle(viewport);return card.getBoundingClientRect().width+(parseFloat(style.columnGap)||parseFloat(style.gap)||0)};
+ const move=direction=>viewport.scrollBy({left:direction*step(),behavior:'smooth'});
+ if(prev)prev.addEventListener('click',()=>move(-1));
+ if(next)next.addEventListener('click',()=>move(1));
  carousel.addEventListener('mouseenter',()=>paused=true);
  carousel.addEventListener('mouseleave',()=>paused=false);
  carousel.addEventListener('focusin',()=>paused=true);
  carousel.addEventListener('focusout',e=>{if(!carousel.contains(e.relatedTarget))paused=false});
- document.addEventListener('visibilitychange',()=>{paused=document.hidden});
+ document.addEventListener('visibilitychange',()=>paused=document.hidden);
  if(!reducedMotion){
-  lastTick=performance.now();
-  tickId=window.setInterval(()=>{
-   const now=performance.now(),delta=now-lastTick;lastTick=now;
-   if(!paused){elapsed+=delta;const activeFill=segments[current]?.querySelector('.segment-fill');if(activeFill)activeFill.style.width=Math.min(100,elapsed/duration*100)+'%';if(elapsed>=duration)goNext()}
-  },50);
+  autoTimer=window.setInterval(()=>{
+   if(paused)return;
+   const atEnd=viewport.scrollLeft+viewport.clientWidth>=viewport.scrollWidth-8;
+   viewport.scrollTo({left:atEnd?0:viewport.scrollLeft+step(),behavior:'smooth'});
+  },6500);
  }
- show(0);
 }
-
 // Custom video launch: a compact play control opens the video in an expanded viewer.
 const videoPlayers=[...document.querySelectorAll('.treatment-video video, .feature-video video')];
 let activeVideoPlayer=null;
