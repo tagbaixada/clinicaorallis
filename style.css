@@ -1623,3 +1623,47 @@ body.video-modal-open{
     transition:none;
   }
 }
+
+
+/* Rodapé reorganizado: hierarquia clara e tipografia legível em todas as telas */
+.footer{
+  display:grid;
+  grid-template-columns:minmax(210px,1fr) minmax(260px,1.35fr) minmax(170px,.8fr);
+  align-items:start;
+  gap:clamp(24px,4vw,58px);
+  padding:42px max(7vw,24px) 20px;
+  background:var(--brown);
+  color:#e4e5dc;
+}
+.footer-brand-column{display:flex;flex-direction:column;align-items:flex-start;gap:13px}
+.footer .footer-wordmark{font-family:Georgia,"Times New Roman",serif;font-size:clamp(30px,3vw,38px);font-weight:600;letter-spacing:.16em;line-height:1;color:#f0f0e9}
+.footer-brand-column p{margin:0;font-family:Montserrat,Arial,sans-serif;font-size:clamp(13px,1.15vw,15px);line-height:1.55;letter-spacing:.025em;color:#e4e5dc}
+.footer-nap{font-size:12px;line-height:1.8;color:#e4e5dc}
+.footer-nap strong{display:block;font-size:15px;line-height:1.4;font-weight:600;color:#fff}
+.footer-nap address{font-style:normal;margin:10px 0;color:#d2d3c9;font-size:12px;line-height:1.8}
+.footer-nap a{display:inline-block;color:#fff;font-size:13px;text-decoration:underline;text-underline-offset:4px}
+.footer-social{display:flex;flex-direction:column;align-items:flex-start;gap:17px}
+.footer .instagram-link{display:inline-flex;align-items:center;gap:10px;width:max-content;max-width:100%;font-size:13px;line-height:1.5;color:#fff}
+.footer .instagram-glyph{display:inline-flex;align-items:center;justify-content:center;width:21px;height:21px;flex:0 0 21px;font-family:Arial,sans-serif;font-size:25px;line-height:21px}
+.footer-social>small{font-size:11px;line-height:1.8;color:#d2d3c9}
+.footer-bottom{grid-column:1/-1;display:flex;justify-content:space-between;gap:18px;margin-top:8px;padding-top:16px;border-top:1px solid rgba(228,229,220,.22)}
+.footer-bottom small{font-size:10px;line-height:1.6;color:#c9cbc1}
+@media(max-width:900px){
+ .footer{grid-template-columns:1fr 1.25fr;gap:28px 36px;padding:36px 6vw 18px}
+ .footer-social{grid-column:1/-1;flex-direction:row;justify-content:space-between;align-items:center}
+}
+@media(max-width:700px){
+ .footer{grid-template-columns:minmax(0,1fr);gap:22px;padding:32px 7vw 18px!important}
+ .footer-brand-column{gap:10px}
+ .footer .footer-wordmark{font-size:32px}
+ .footer-brand-column p{font-size:14px;line-height:1.55}
+ .footer-nap{font-size:12px;line-height:1.8}
+ .footer-nap strong{font-size:15px}
+ .footer-nap address{font-size:12px;line-height:1.8;margin:8px 0}
+ .footer-nap a{font-size:13px}
+ .footer-social{grid-column:1;flex-direction:column;align-items:flex-start;gap:12px}
+ .footer .instagram-link{font-size:12px}
+ .footer-social>small{font-size:11px;line-height:1.8}
+ .footer-bottom{grid-column:1;flex-direction:column;gap:6px;margin-top:2px;padding-top:14px}
+ .footer-bottom small{font-size:9px}
+}
