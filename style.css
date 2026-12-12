@@ -1461,3 +1461,137 @@ body.video-modal-open{
   .testimonial-head p{font-size:13px !important}
   .reviews-note{font-size:11px !important}
 }
+
+
+/* 04 — avaliações: título centralizado e carrossel horizontal com vários cards visíveis. */
+.testimonials{
+  display:flex !important;
+  flex-direction:column;
+  align-items:center !important;
+  justify-content:center;
+  gap:26px !important;
+  min-height:0;
+  padding:76px 6vw 72px !important;
+  background:#e7e9e2 !important;
+}
+.testimonials>.section-label{
+  align-self:center !important;
+  width:100%;
+  margin:0 !important;
+  text-align:center !important;
+}
+.testimonial-head{
+  width:min(100%,850px);
+  max-width:850px !important;
+  margin:0 auto !important;
+  display:flex !important;
+  flex-direction:column;
+  align-items:center !important;
+  gap:12px !important;
+  text-align:center;
+}
+.testimonial-head h2{
+  max-width:780px !important;
+  margin:0 !important;
+  font-size:clamp(30px,3vw,42px) !important;
+  line-height:1.15 !important;
+  text-align:center;
+}
+.testimonial-head p{
+  max-width:650px !important;
+  margin:0 !important;
+  font-size:15px !important;
+  line-height:1.7 !important;
+  text-align:center;
+}
+.testimonial-carousel{
+  width:100%;
+  max-width:1320px !important;
+  margin:0 auto !important;
+}
+.testimonial-viewport{
+  display:flex !important;
+  align-items:stretch;
+  gap:18px;
+  width:100%;
+  min-height:0 !important;
+  overflow-x:auto;
+  overflow-y:hidden;
+  padding:8px 3px 18px;
+  scroll-snap-type:x mandatory;
+  scroll-behavior:smooth;
+  scrollbar-width:thin;
+  scrollbar-color:rgba(76,100,66,.35) transparent;
+}
+.testimonial-slide,
+.testimonial-slide[hidden]{
+  display:flex !important;
+  flex:0 0 calc((100% - 36px) / 3);
+  flex-direction:column;
+  justify-content:flex-start;
+  min-width:0;
+  min-height:270px !important;
+  height:auto;
+  padding:28px !important;
+  scroll-snap-align:start;
+  border:1px solid rgba(76,100,66,.14);
+  border-radius:9px;
+  background:#fff;
+  box-shadow:0 8px 24px rgba(40,48,36,.07);
+}
+.testimonial-slide .google-review-name{
+  font-size:14px !important;
+  line-height:1.4;
+  font-weight:600;
+  margin-bottom:9px;
+}
+.testimonial-slide .stars{
+  margin-bottom:15px;
+  letter-spacing:.12em;
+}
+.testimonial-slide blockquote{
+  margin:0;
+  font-size:14px !important;
+  line-height:1.75 !important;
+  flex:1;
+}
+.testimonial-controls{
+  display:flex !important;
+  justify-content:center;
+  align-items:center;
+  gap:14px;
+  margin:12px 0 0 !important;
+}
+.testimonial-controls .review-arrow{
+  display:grid;
+  place-items:center;
+  width:42px;
+  height:42px;
+  border:1px solid rgba(76,100,66,.35);
+  border-radius:50%;
+  background:#f7f7f2;
+  color:var(--green);
+  font-size:20px;
+  cursor:pointer;
+  transition:background .2s ease,transform .2s ease;
+}
+.testimonial-controls .review-arrow:hover{
+  background:#fff;
+  transform:translateY(-2px);
+}
+.testimonial-viewport::-webkit-scrollbar{height:6px}
+.testimonial-viewport::-webkit-scrollbar-thumb{background:rgba(76,100,66,.3);border-radius:10px}
+@media (max-width:1000px){
+  .testimonial-slide,.testimonial-slide[hidden]{flex-basis:calc((100% - 18px) / 2)}
+}
+@media (max-width:700px){
+  .testimonials{padding:54px 6vw 48px !important;gap:20px !important}
+  .testimonial-head h2{font-size:clamp(26px,7vw,34px) !important}
+  .testimonial-head p{font-size:13px !important}
+  .testimonial-viewport{gap:14px}
+  .testimonial-slide,.testimonial-slide[hidden]{
+    flex-basis:min(86%,340px);
+    min-height:245px !important;
+    padding:23px !important;
+  }
+}
