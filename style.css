@@ -1801,3 +1801,16 @@ body.video-modal-open{
     font-size:12px;
   }
 }
+
+
+/* Rodapé: horários com a mesma escala do texto de endereço. */
+.footer-social>small{
+  font-size:12px !important;
+  line-height:1.8;
+}
+@media(max-width:700px){
+  .footer-social>small{
+    font-size:12px !important;
+    line-height:1.7;
+  }
+}
