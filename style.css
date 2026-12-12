@@ -416,3 +416,93 @@ h1,h2,.service-card h3,.testimonial-slide blockquote,.proof-number,.final-mark{f
  .treatment-video{max-width:112px}
  .treatment-video h3{font-size:10px}
 }
+
+
+/* Refinamento dos cards de vídeo e da composição da hero. */
+.treatment-videos{
+ width:min(100%,390px) !important;
+ grid-template-columns:repeat(3,minmax(0,1fr)) !important;
+ gap:12px !important;
+ margin:24px auto 0 !important;
+ justify-items:center;
+ align-items:start;
+}
+.treatment-video{
+ display:block;
+ width:100% !important;
+ max-width:108px !important;
+ min-width:0 !important;
+ margin:0 auto !important;
+}
+.treatment-video video{
+ display:block;
+ width:100% !important;
+ max-width:108px !important;
+ height:auto !important;
+ aspect-ratio:9/16 !important;
+ object-fit:cover;
+ border-radius:4px;
+}
+.treatment-video video::-webkit-media-controls-start-playback-button{
+ transform:scale(.55);
+}
+.treatment-video h3{
+ font-size:11px !important;
+ line-height:1.35;
+ margin-top:7px !important;
+ text-align:center;
+}
+.hero-actions>a{
+ font-size:calc(9px * 1.1) !important;
+ min-height:40px;
+ padding:10px 15px;
+}
+.hero-actions .hero-social-link{font-size:calc(9px * 1.1) !important}
+.hero-proof{
+ display:flex;
+ align-items:center;
+ justify-content:flex-start;
+ gap:0;
+ margin-top:18px;
+ color:var(--green);
+ font-family:Montserrat,Arial,sans-serif;
+ font-size:calc(8px * 1.05);
+ line-height:1.4;
+ letter-spacing:.035em;
+}
+.hero-proof>span{white-space:nowrap}
+.hero-image-wrap{
+ width:min(100%,380px) !important;
+ max-width:100%;
+ aspect-ratio:9/16;
+ min-height:0 !important;
+ margin:0 auto;
+ overflow:visible;
+}
+.hero-photo.hero-carousel{
+ inset:0 !important;
+ width:100% !important;
+ height:100% !important;
+ background:transparent;
+}
+.hero-carousel-image{
+ object-fit:contain !important;
+ object-position:center;
+ background:transparent;
+}
+.hero-image-note{display:none !important}
+@media(max-width:700px){
+ .treatment-videos{
+  width:min(100%,360px) !important;
+  grid-template-columns:repeat(3,minmax(0,1fr)) !important;
+  gap:9px !important;
+ }
+ .treatment-video,.treatment-video video{max-width:100% !important}
+ .treatment-video h3{font-size:10px !important}
+ .hero-image-wrap{
+  width:min(100%,330px) !important;
+  aspect-ratio:9/16;
+  margin:18px auto 0;
+ }
+ .hero-proof{font-size:calc(8px * 1.05);white-space:nowrap}
+}
