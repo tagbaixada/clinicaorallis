@@ -1595,3 +1595,31 @@ body.video-modal-open{
     padding:23px !important;
   }
 }
+
+
+/* CONTATO — utiliza exatamente o mesmo fundo da seção 03 (Estrutura). */
+.contact{
+  background:var(--cream) !important;
+}
+
+/* Entrada suave das seções conforme entram na área visível. */
+@media (prefers-reduced-motion:no-preference){
+  main>section.section-reveal-ready{
+    opacity:0;
+    transform:translate3d(0,28px,0);
+    transition:opacity .75s ease,transform .75s cubic-bezier(.2,.65,.3,1);
+    will-change:opacity,transform;
+  }
+  main>section.section-reveal-ready.section-is-visible{
+    opacity:1;
+    transform:translate3d(0,0,0);
+    will-change:auto;
+  }
+}
+@media (prefers-reduced-motion:reduce){
+  main>section.section-reveal-ready{
+    opacity:1;
+    transform:none;
+    transition:none;
+  }
+}
