@@ -287,3 +287,24 @@ h1,h2,.service-card h3,.testimonial-slide blockquote,.proof-number,.final-mark{f
  .testimonial-slide blockquote{font-size:13px}
 }
 @media(prefers-reduced-motion:reduce){.hero-carousel-image{transition:none}}
+
+
+/* Proporção vertical real para as imagens de Stories na hero. */
+.hero-image-wrap{min-height:500px}
+.hero-photo.hero-carousel{
+ inset:0 auto auto 50%;
+ right:auto;
+ bottom:auto;
+ width:min(100%,281px);
+ height:auto;
+ aspect-ratio:9/16;
+ transform:translateX(-50%);
+}
+.hero-carousel-image{object-fit:contain}
+.treatment-videos-heading{margin:34px 0 0}
+.treatment-videos-heading .section-label{font-size:9px}
+@media(max-width:700px){
+ .hero-image-wrap{min-height:420px}
+ .hero-photo.hero-carousel{width:min(100%,236px);inset:0 auto auto 50%}
+ .treatment-videos-heading{margin-top:28px}
+}
