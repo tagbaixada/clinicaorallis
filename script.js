@@ -83,27 +83,26 @@ if(carousel){
   },6500);
  }
 }
-// Custom video launch: a compact play control opens the video in an expanded viewer.
+// Player de vídeo: abre somente o vídeo em um overlay centralizado.
 const videoPlayers=[...document.querySelectorAll('.treatment-video video, .feature-video video')];
-let activeVideoPlayer=null;
+let activeVideo=null;
 let activeVideoPlaceholder=null;
+let activeVideoModal=null;
 function closeExpandedVideo(){
- if(!activeVideoPlayer)return;
- const player=activeVideoPlayer;
- const video=player.querySelector('video');
- if(video){video.pause();video.controls=false;}
- player.classList.remove('is-expanded');
- document.body.classList.remove('video-modal-open');
- // Devolve o player ao ponto original depois de removê-lo do contexto
- // transformado da seção, que impediria o position:fixed de cobrir a página.
+ if(!activeVideo)return;
+ activeVideo.pause();
+ activeVideo.controls=false;
  if(activeVideoPlaceholder&&activeVideoPlaceholder.parentNode){
-  activeVideoPlaceholder.parentNode.insertBefore(player,activeVideoPlaceholder);
+  activeVideoPlaceholder.parentNode.insertBefore(activeVideo,activeVideoPlaceholder);
   activeVideoPlaceholder.remove();
  }
+ if(activeVideoModal)activeVideoModal.remove();
+ activeVideo=null;
  activeVideoPlaceholder=null;
- activeVideoPlayer=null;
+ activeVideoModal=null;
+ document.body.classList.remove('video-modal-open');
 }
-videoPlayers.forEach((video)=>{
+videoPlayers.forEach(video=>{
  const player=video.parentElement;
  if(!player)return;
  player.classList.add('video-player');
@@ -115,38 +114,36 @@ videoPlayers.forEach((video)=>{
  playButton.className='video-play-button';
  playButton.setAttribute('aria-label','Ampliar e reproduzir vídeo');
  playButton.textContent='▶';
- const closeButton=document.createElement('button');
- closeButton.type='button';
- closeButton.className='video-close-button';
- closeButton.setAttribute('aria-label','Fechar vídeo ampliado');
- closeButton.textContent='×';
- player.append(playButton,closeButton);
+ player.appendChild(playButton);
  playButton.addEventListener('click',()=>{
-  if(activeVideoPlayer&&activeVideoPlayer!==player)closeExpandedVideo();
-  activeVideoPlayer=player;
+  if(activeVideo)closeExpandedVideo();
+  activeVideo=video;
   activeVideoPlaceholder=document.createComment('video-player-position');
-  player.parentNode.insertBefore(activeVideoPlaceholder,player);
-  // O modal fica diretamente no body para não herdar transform/stacking
-  // contexts das seções animadas durante a rolagem.
-  document.body.appendChild(player);
-  player.classList.add('is-expanded');
+  video.parentNode.insertBefore(activeVideoPlaceholder,video);
+  const modal=document.createElement('div');
+  modal.className='video-modal';
+  modal.setAttribute('role','dialog');
+  modal.setAttribute('aria-modal','true');
+  modal.setAttribute('aria-label','Vídeo ampliado');
+  const closeButton=document.createElement('button');
+  closeButton.type='button';
+  closeButton.className='video-close-button';
+  closeButton.setAttribute('aria-label','Fechar vídeo ampliado');
+  closeButton.textContent='×';
+  modal.append(video,closeButton);
+  document.body.appendChild(modal);
+  activeVideoModal=modal;
   document.body.classList.add('video-modal-open');
   video.controls=true;
   const playback=video.play();
   if(playback&&typeof playback.catch==='function')playback.catch(()=>{});
+  closeButton.addEventListener('click',closeExpandedVideo);
+  modal.addEventListener('click',event=>{if(event.target===modal)closeExpandedVideo()});
  });
- closeButton.addEventListener('click',closeExpandedVideo);
 });
-document.addEventListener('keydown',(event)=>{
- if(event.key==='Escape'&&activeVideoPlayer)closeExpandedVideo();
+document.addEventListener('keydown',event=>{
+ if(event.key==='Escape'&&activeVideo)closeExpandedVideo();
 });
-document.addEventListener('fullscreenchange',()=>{
- if(!document.fullscreenElement&&activeVideoPlayer){
-  // Keep the custom expanded viewer active unless the user closed it explicitly.
- }
-});
-
-
 // Reveal page sections on scroll (desktop and mobile), respecting reduced-motion settings.
 (()=>{
  const sections=[...document.querySelectorAll('main>section.section')].filter(section=>!section.classList.contains('hero'));
