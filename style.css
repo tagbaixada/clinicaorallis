@@ -649,3 +649,93 @@ body.video-modal-open{
     font-size:12px;
   }
 }
+
+
+/* Refinamento de escala tipográfica e distribuição no desktop. */
+.hero-side-label{
+  display:none !important;
+}
+
+/* Textos corridos e informações: leitura mais confortável sem alterar Hs. */
+.hero-copy>p{font-size:14px !important;line-height:1.8}
+.eyebrow,.section-label{font-size:10px !important}
+.intro-text p,.section-head p,.feature-content>p,.team-copy>p,.contact-top>p{
+  font-size:13px !important;
+  line-height:1.85;
+}
+.service-card>p{font-size:12px !important;line-height:1.75}
+.service-card li{font-size:11px !important;line-height:1.5}
+.service-link{font-size:12px !important}
+.feature-points strong{font-size:12px !important}
+.feature-points small{font-size:11px !important}
+.contact-details strong{font-size:11px !important}
+.contact-details small,.contact-details a{font-size:10px !important;line-height:1.7}
+.testimonial-head p{font-size:12px !important;line-height:1.8}
+.testimonial-slide blockquote{font-size:clamp(17px,2vw,22px) !important}
+.google-review-name{font-size:14px !important}
+.testimonial-slide .stars{font-size:17px !important}
+.nav{font-size:11px}
+.header-cta,.button-primary,.button-outline,.button-light{font-size:11px}
+.footer>span,.footer>small,.footer>a:not(.brand){font-size:9px}
+
+/* Desktop: ações horizontais, carrossel proporcional e vídeos 50% maiores. */
+@media(min-width:701px){
+  .hero-actions{
+    flex-direction:row !important;
+    flex-wrap:wrap;
+    align-items:center;
+    justify-content:flex-start;
+    width:100% !important;
+    max-width:680px;
+    margin:24px 0 30px !important;
+    gap:10px !important;
+  }
+  .hero-actions>a{
+    width:auto !important;
+    flex:0 1 auto;
+    min-width:0;
+    padding:11px 15px !important;
+    white-space:nowrap;
+  }
+  .hero-image-wrap{
+    width:min(100%,300px) !important;
+    max-width:300px !important;
+    margin:0 auto !important;
+  }
+  .hero-photo.hero-carousel{
+    width:100% !important;
+    height:100% !important;
+  }
+  .treatment-videos{
+    width:min(100%,570px) !important;
+    grid-template-columns:repeat(3,minmax(0,1fr)) !important;
+    gap:18px !important;
+  }
+  .treatment-video,
+  .treatment-video video{
+    max-width:162px !important;
+  }
+  .treatment-video h3{font-size:13px !important}
+}
+
+/* Mantém o arranjo vertical dos botões no celular e amplia a leitura. */
+@media(max-width:700px){
+  .hero-actions{
+    flex-direction:column !important;
+    width:min(100%,330px) !important;
+  }
+  .hero-actions>a{width:100% !important}
+  .hero-image-wrap{width:min(100%,390px) !important}
+  .hero-copy>p{font-size:13px !important}
+  .intro-text p,.section-head p,.feature-content>p,.team-copy>p,.contact-top>p{
+    font-size:12px !important;
+  }
+  .service-card>p{font-size:12px !important}
+  .service-card li{font-size:11px !important}
+  .feature-points strong{font-size:11px !important}
+  .feature-points small{font-size:10px !important}
+  .contact-details strong{font-size:11px !important}
+  .contact-details small,.contact-details a{font-size:10px !important}
+  .testimonial-slide blockquote{font-size:17px !important}
+  .google-review-name{font-size:13px !important}
+}
