@@ -1857,3 +1857,95 @@ body.video-modal-open{
     object-fit:cover;
   }
 }
+
+
+/* MOBILE — molduras coordenadas para o carrossel da Hero e o vídeo da Estrutura. */
+@media (max-width:700px){
+  .hero-image-wrap{
+    position:relative !important;
+    width:min(100%,370px) !important;
+    max-width:370px !important;
+    height:auto !important;
+    aspect-ratio:4 / 5 !important;
+    min-height:0 !important;
+    padding:10px !important;
+    margin:0 auto !important;
+    overflow:visible !important;
+    border:1px solid rgba(76,100,66,.28) !important;
+    border-radius:9px !important;
+    background:#f7f7f2 !important;
+    box-shadow:0 18px 42px rgba(54,63,48,.12),0 3px 10px rgba(54,63,48,.06) !important;
+  }
+  .hero-image-wrap::before{
+    content:"";
+    position:absolute;
+    z-index:-1;
+    inset:11px -10px -10px 11px;
+    border:1px solid rgba(76,100,66,.30);
+    border-radius:9px;
+    pointer-events:none;
+  }
+  .hero-photo.hero-carousel{
+    position:absolute !important;
+    inset:10px !important;
+    width:auto !important;
+    height:auto !important;
+    min-height:0 !important;
+    aspect-ratio:auto !important;
+    overflow:hidden !important;
+    border-radius:5px !important;
+    background:#e7e9e2 !important;
+  }
+  .hero-carousel-image{
+    width:100% !important;
+    height:100% !important;
+    object-fit:cover !important;
+    object-position:center;
+    border-radius:5px;
+  }
+
+  .feature-image{
+    position:relative !important;
+    display:block !important;
+    width:min(100%,236px) !important;
+    max-width:236px !important;
+    height:auto !important;
+    aspect-ratio:9 / 16 !important;
+    justify-self:center !important;
+    align-self:center !important;
+    margin:0 auto !important;
+    padding:9px !important;
+    overflow:visible !important;
+    border:1px solid rgba(76,100,66,.28) !important;
+    border-radius:9px !important;
+    background:#f7f7f2 !important;
+    box-shadow:0 18px 42px rgba(54,63,48,.12),0 3px 10px rgba(54,63,48,.06) !important;
+  }
+  .feature-image::before{
+    content:"";
+    position:absolute;
+    z-index:-1;
+    inset:11px -10px -10px 11px;
+    border:1px solid rgba(76,100,66,.30);
+    border-radius:9px;
+    pointer-events:none;
+  }
+  .feature-video{
+    display:block !important;
+    width:100% !important;
+    height:100% !important;
+    min-height:0 !important;
+    overflow:hidden !important;
+    border-radius:5px !important;
+    background:#e2e5dd !important;
+  }
+  .feature-video video{
+    display:block !important;
+    width:100% !important;
+    height:100% !important;
+    max-height:none !important;
+    aspect-ratio:auto !important;
+    object-fit:cover !important;
+    border-radius:5px !important;
+  }
+}
