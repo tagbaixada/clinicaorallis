@@ -1949,3 +1949,16 @@ body.video-modal-open{
     border-radius:5px !important;
   }
 }
+
+
+/* MOBILE — centraliza a assinatura institucional acima do carrossel. */
+@media (max-width:700px){
+  .hero-proof{
+    width:100%;
+    text-align:center !important;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+  }
+  .hero-proof span{ text-align:center; }
+}
