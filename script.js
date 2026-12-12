@@ -132,3 +132,27 @@ document.addEventListener('fullscreenchange',()=>{
   // Keep the custom expanded viewer active unless the user closed it explicitly.
  }
 });
+
+
+// Reveal page sections on scroll (desktop and mobile), respecting reduced-motion settings.
+(()=>{
+ const sections=[...document.querySelectorAll('main>section.section')].filter(section=>!section.classList.contains('hero'));
+ if(!sections.length)return;
+ const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ if(reducedMotion||!('IntersectionObserver' in window)){
+  sections.forEach(section=>section.classList.add('section-is-visible'));
+  return;
+ }
+ const observer=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+   if(entry.isIntersecting){
+    entry.target.classList.add('section-is-visible');
+    observer.unobserve(entry.target);
+   }
+  });
+ },{threshold:0.08,rootMargin:'0px 0px -6% 0px'});
+ sections.forEach(section=>{
+  section.classList.add('section-reveal-ready');
+  observer.observe(section);
+ });
+})();
