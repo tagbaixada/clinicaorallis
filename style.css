@@ -1667,3 +1667,29 @@ body.video-modal-open{
  .footer-bottom{grid-column:1;flex-direction:column;gap:6px;margin-top:2px;padding-top:14px}
  .footer-bottom small{font-size:9px}
 }
+
+
+/* Rodapé: logotipo oficial e ícone Instagram vetorial proporcional */
+.footer-brand-column{gap:0}
+.footer .footer-logo{
+  display:block;
+  width:min(210px,100%);
+  height:auto;
+  max-height:82px;
+  object-fit:contain;
+  object-position:left center;
+  /* Mantém o logotipo legível sobre o fundo escuro do rodapé. */
+  filter:brightness(0) invert(1);
+}
+.footer .instagram-link{gap:10px}
+.footer .instagram-icon{
+  display:block;
+  width:21px;
+  height:21px;
+  flex:0 0 21px;
+  overflow:visible;
+}
+@media(max-width:700px){
+  .footer .footer-logo{width:min(190px,80%);max-height:72px}
+  .footer .instagram-icon{width:20px;height:20px;flex-basis:20px}
+}
