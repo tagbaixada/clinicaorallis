@@ -739,3 +739,79 @@ body.video-modal-open{
   .testimonial-slide blockquote{font-size:17px !important}
   .google-review-name{font-size:13px !important}
 }
+
+/* Sistema tipográfico consolidado: leitura, hierarquia e proporção por seção. */
+/* Desktop */
+@media (min-width:701px){
+  .nav{font-size:12px}
+  .header-cta,.button-primary,.button-outline,.button-light{font-size:12px}
+  .hero-copy>p{font-size:15px !important;line-height:1.8}
+  .hero-proof{font-size:10px}
+  .text-link{font-size:12px}
+  .intro-text p,.section-head p,.feature-content>p,.team-copy>p,.contact-top>p{
+    font-size:15px !important;
+    line-height:1.85;
+  }
+  .service-card>p{font-size:14px !important;line-height:1.75}
+  .service-card li{font-size:13px !important;line-height:1.6}
+  .service-link{font-size:13px !important;min-height:40px}
+  .feature-points strong{font-size:14px !important}
+  .feature-points small{font-size:13px !important;line-height:1.6}
+  .treatment-video h3{font-size:14px !important;line-height:1.45}
+  .testimonial-head p{font-size:14px !important;line-height:1.8}
+  .google-review-name{font-size:15px !important}
+  .testimonial-slide blockquote{font-size:18px !important;line-height:1.65}
+  .contact-details strong{font-size:13px !important}
+  .contact-details small,.contact-details a{font-size:12px !important;line-height:1.75}
+  .footer-nap{font-size:11px}
+  .footer-nap strong{font-size:12px}
+  .footer-social .instagram-link{font-size:11px}
+  .footer-social>small,.footer-bottom small{font-size:10px}
+}
+
+/* Mobile: escala confortável sem aumentar os títulos das seções. */
+@media (max-width:700px){
+  .nav{font-size:14px}
+  .hero-copy>p{font-size:14px !important;line-height:1.8}
+  .hero-proof{font-size:9px}
+  .text-link{font-size:12px}
+  .hero-actions>a{font-size:12px !important}
+  .intro-text p,.section-head p,.feature-content>p,.team-copy>p,.contact-top>p{
+    font-size:14px !important;
+    line-height:1.8;
+  }
+  .service-card{padding:23px 21px}
+  .service-card>p{font-size:14px !important;line-height:1.75}
+  .service-card li{font-size:13px !important;line-height:1.6;padding:9px 0}
+  .service-link{font-size:13px !important;min-height:40px}
+  .feature-points strong{font-size:13px !important}
+  .feature-points small{font-size:12px !important;line-height:1.6}
+  .treatment-video h3{font-size:11px !important;line-height:1.4}
+  .testimonial-head p{font-size:13px !important;line-height:1.8}
+  .google-review-name{font-size:14px !important}
+  .testimonial-slide blockquote{font-size:16px !important;line-height:1.65}
+  .contact-details strong{font-size:13px !important}
+  .contact-details small,.contact-details a{font-size:12px !important;line-height:1.75}
+  .footer-nap{font-size:11px}
+  .footer-nap strong{font-size:12px}
+  .footer-nap address,.footer-nap a{font-size:11px}
+  .footer .instagram-link{font-size:11px}
+  .footer-social>small,.footer-bottom small{font-size:10px;line-height:1.6}
+}
+
+/* CTA final: frase de encerramento mais discreta e proporcional ao bloco. */
+.final-cta h2{
+  max-width:760px;
+  margin:20px auto 24px !important;
+  font-size:clamp(28px,2.8vw,38px) !important;
+  line-height:1.18;
+}
+@media(max-width:700px){
+  .final-cta h2{
+    max-width:340px;
+    font-size:28px !important;
+    line-height:1.2;
+    margin:18px auto 22px !important;
+  }
+}
+
