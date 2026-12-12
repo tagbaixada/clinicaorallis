@@ -555,102 +555,40 @@ h1,h2,.service-card h3,.testimonial-slide blockquote,.proof-number,.final-mark{f
   color:#fff;
 }
 
-/* Player: miniatura limpa, play discreto e ampliação ao iniciar. */
-.video-player{
-  position:relative;
-}
-.video-player>video{
-  display:block;
-}
+/* Player: miniatura limpa e overlay que contém apenas o vídeo. */
+.video-player{position:relative}
+.video-player>video{display:block}
 .video-player .video-play-button{
-  position:absolute;
-  z-index:2;
-  left:50%;
-  top:50%;
-  transform:translate(-50%,-50%);
-  display:grid;
-  place-items:center;
-  width:34px;
-  height:34px;
-  padding:0 0 0 2px;
-  border:1px solid rgba(255,255,255,.9);
-  border-radius:50%;
-  background:rgba(35,43,33,.62);
-  color:#fff;
-  font:13px/1 Arial,sans-serif;
-  cursor:pointer;
-  box-shadow:0 2px 9px rgba(0,0,0,.2);
+ position:absolute;z-index:2;left:50%;top:50%;transform:translate(-50%,-50%);
+ display:grid;place-items:center;width:34px;height:34px;padding:0 0 0 2px;
+ border:1px solid rgba(255,255,255,.9);border-radius:50%;
+ background:rgba(35,43,33,.62);color:#fff;font:13px/1 Arial,sans-serif;
+ cursor:pointer;box-shadow:0 2px 9px rgba(0,0,0,.2)
 }
-.video-player .video-play-button:hover{
-  background:rgba(76,100,66,.95);
+.video-player .video-play-button:hover{background:rgba(76,100,66,.95)}
+.video-modal{
+ position:fixed;inset:0;z-index:10000;width:100vw;height:100dvh;
+ padding:28px;display:flex;align-items:center;justify-content:center;
+ background:rgba(15,19,15,.96);overflow:hidden
 }
-.video-player .video-close-button{
-  display:none;
+.video-modal>video{
+ display:block;width:auto;height:auto;max-width:min(92vw,1100px);
+ max-height:calc(100dvh - 56px);aspect-ratio:auto;object-fit:contain;
+ border-radius:3px;background:#000
 }
-.video-player.is-expanded{
-  position:fixed !important;
-  inset:0 !important;
-  z-index:10000 !important;
-  width:100vw !important;
-  height:100dvh !important;
-  max-width:none !important;
-  max-height:none !important;
-  margin:0 !important;
-  padding:28px !important;
-  display:flex !important;
-  align-items:center !important;
-  justify-content:center !important;
-  background:rgba(15,19,15,.96) !important;
-  overflow:visible !important;
+.video-modal .video-close-button{
+ position:fixed;top:16px;right:18px;z-index:10002;display:grid;
+ place-items:center;width:42px;height:42px;border:1px solid rgba(255,255,255,.65);
+ border-radius:50%;background:rgba(255,255,255,.12);color:#fff;
+ font:24px/1 Arial,sans-serif;cursor:pointer
 }
-.video-player.is-expanded>video{
-  width:auto !important;
-  height:auto !important;
-  max-width:min(92vw,1100px) !important;
-  max-height:calc(100dvh - 56px) !important;
-  aspect-ratio:auto !important;
-  object-fit:contain !important;
-  border-radius:3px !important;
-  background:#000 !important;
-}
-.video-player.is-expanded .video-play-button{
-  display:none !important;
-}
-.video-player.is-expanded .video-close-button{
-  position:fixed;
-  top:16px;
-  right:18px;
-  z-index:10002;
-  display:grid;
-  place-items:center;
-  width:42px;
-  height:42px;
-  border:1px solid rgba(255,255,255,.65);
-  border-radius:50%;
-  background:rgba(255,255,255,.12);
-  color:#fff;
-  font:24px/1 Arial,sans-serif;
-  cursor:pointer;
-}
-body.video-modal-open{
-  overflow:hidden;
-}
+body.video-modal-open{overflow:hidden}
 @media(max-width:700px){
-  .video-player.is-expanded{
-    padding:14px !important;
-  }
-  .video-player.is-expanded>video{
-    max-width:94vw !important;
-    max-height:calc(100dvh - 28px) !important;
-  }
-  .video-player .video-play-button{
-    width:31px;
-    height:31px;
-    font-size:12px;
-  }
+ .video-modal{padding:14px}
+ .video-modal>video{max-width:94vw;max-height:calc(100dvh - 28px)}
+ .video-player .video-play-button{width:31px;height:31px;font-size:12px}
 }
-
-
+ 
 /* Refinamento de escala tipográfica e distribuição no desktop. */
 .hero-side-label{
   display:none !important;
