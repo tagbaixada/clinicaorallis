@@ -8,15 +8,23 @@ if(menuButton&&menu){
  document.addEventListener('click',e=>{if(menu.classList.contains('open')&&!menu.contains(e.target)&&!menuButton.contains(e.target))closeMenu()});
 }
 document.querySelectorAll('a[href^="https://wa.me/"]').forEach(a=>{a.target='_blank';a.rel='noopener noreferrer'});
-// Hero image carousel: portrait images rotate in the supplied filename order every 2.5 seconds.
-const heroSlides=[...document.querySelectorAll('.hero-carousel-image')];
+// Hero image carousel: advance reliably through all five supplied portrait images.
+const heroCarousel=document.querySelector('.hero-carousel');
+const heroSlides=heroCarousel?[...heroCarousel.querySelectorAll('.hero-carousel-image')]:[];
 if(heroSlides.length>1){
  let heroIndex=0;
- window.setInterval(()=>{
-  heroSlides[heroIndex].classList.remove('is-active');
-  heroIndex=(heroIndex+1)%heroSlides.length;
-  heroSlides[heroIndex].classList.add('is-active');
- },2500);
+ const activateHeroSlide=(index)=>{
+  heroIndex=(index+heroSlides.length)%heroSlides.length;
+  heroSlides.forEach((slide,i)=>{
+   const active=i===heroIndex;
+   slide.classList.toggle('is-active',active);
+   slide.style.opacity=active?'1':'0';
+   slide.style.zIndex=active?'1':'0';
+   slide.setAttribute('aria-hidden',String(!active));
+  });
+ };
+ activateHeroSlide(0);
+ window.setInterval(()=>activateHeroSlide(heroIndex+1),2500);
 }
 
 // Present patient reviews in the familiar Google order: reviewer name, stars, comment.
