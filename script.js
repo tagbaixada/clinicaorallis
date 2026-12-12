@@ -8,6 +8,39 @@ if(menuButton&&menu){
  document.addEventListener('click',e=>{if(menu.classList.contains('open')&&!menu.contains(e.target)&&!menuButton.contains(e.target))closeMenu()});
 }
 document.querySelectorAll('a[href^="https://wa.me/"]').forEach(a=>{a.target='_blank';a.rel='noopener noreferrer'});
+// Hero image carousel: portrait images rotate in the supplied filename order every 2.5 seconds.
+const heroSlides=[...document.querySelectorAll('.hero-carousel-image')];
+if(heroSlides.length>1){
+ let heroIndex=0;
+ window.setInterval(()=>{
+  heroSlides[heroIndex].classList.remove('is-active');
+  heroIndex=(heroIndex+1)%heroSlides.length;
+  heroSlides[heroIndex].classList.add('is-active');
+ },2500);
+}
+
+// Present patient reviews in the familiar Google order: reviewer name, stars, comment.
+document.querySelectorAll('.testimonial-slide').forEach(slide=>{
+ const name=slide.querySelector('.reviewer-name strong');
+ const stars=slide.querySelector('.stars');
+ const comment=slide.querySelector('blockquote');
+ const avatar=slide.querySelector('.review-avatar');
+ const small=slide.querySelector('.reviewer-name small');
+ const index=slide.querySelector('.review-index');
+ if(name&&stars&&comment){
+  const heading=document.createElement('div');
+  heading.className='google-review-name';
+  heading.textContent=name.textContent;
+  slide.insertBefore(heading,slide.firstChild);
+  slide.insertBefore(stars,heading.nextSibling);
+  slide.insertBefore(comment,stars.nextSibling);
+ }
+ if(avatar)avatar.remove();
+ if(small)small.remove();
+ if(index)index.remove();
+ const reviewer=slide.querySelector('.reviewer');
+ if(reviewer)reviewer.remove();
+});
 
 // Official brand logo: show image only if it loads, otherwise keep the text lockup.
 document.querySelectorAll('.brand-logo').forEach(img=>{
