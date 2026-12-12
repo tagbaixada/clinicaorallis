@@ -86,6 +86,7 @@ if(carousel){
 // Custom video launch: a compact play control opens the video in an expanded viewer.
 const videoPlayers=[...document.querySelectorAll('.treatment-video video, .feature-video video')];
 let activeVideoPlayer=null;
+let activeVideoPlaceholder=null;
 function closeExpandedVideo(){
  if(!activeVideoPlayer)return;
  const player=activeVideoPlayer;
@@ -93,6 +94,13 @@ function closeExpandedVideo(){
  if(video){video.pause();video.controls=false;}
  player.classList.remove('is-expanded');
  document.body.classList.remove('video-modal-open');
+ // Devolve o player ao ponto original depois de removê-lo do contexto
+ // transformado da seção, que impediria o position:fixed de cobrir a página.
+ if(activeVideoPlaceholder&&activeVideoPlaceholder.parentNode){
+  activeVideoPlaceholder.parentNode.insertBefore(player,activeVideoPlaceholder);
+  activeVideoPlaceholder.remove();
+ }
+ activeVideoPlaceholder=null;
  activeVideoPlayer=null;
 }
 videoPlayers.forEach((video)=>{
@@ -116,6 +124,11 @@ videoPlayers.forEach((video)=>{
  playButton.addEventListener('click',()=>{
   if(activeVideoPlayer&&activeVideoPlayer!==player)closeExpandedVideo();
   activeVideoPlayer=player;
+  activeVideoPlaceholder=document.createComment('video-player-position');
+  player.parentNode.insertBefore(activeVideoPlaceholder,player);
+  // O modal fica diretamente no body para não herdar transform/stacking
+  // contexts das seções animadas durante a rolagem.
+  document.body.appendChild(player);
   player.classList.add('is-expanded');
   document.body.classList.add('video-modal-open');
   video.controls=true;
