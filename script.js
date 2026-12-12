@@ -94,3 +94,53 @@ if(carousel){
  }
  show(0);
 }
+
+// Custom video launch: a compact play control opens the video in an expanded viewer.
+const videoPlayers=[...document.querySelectorAll('.treatment-video video, .feature-video video')];
+let activeVideoPlayer=null;
+function closeExpandedVideo(){
+ if(!activeVideoPlayer)return;
+ const player=activeVideoPlayer;
+ const video=player.querySelector('video');
+ if(video){video.pause();video.controls=false;}
+ player.classList.remove('is-expanded');
+ document.body.classList.remove('video-modal-open');
+ activeVideoPlayer=null;
+}
+videoPlayers.forEach((video)=>{
+ const player=video.parentElement;
+ if(!player)return;
+ player.classList.add('video-player');
+ video.controls=false;
+ video.setAttribute('controlsList','nodownload noplaybackrate');
+ video.setAttribute('playsinline','');
+ const playButton=document.createElement('button');
+ playButton.type='button';
+ playButton.className='video-play-button';
+ playButton.setAttribute('aria-label','Ampliar e reproduzir vídeo');
+ playButton.textContent='▶';
+ const closeButton=document.createElement('button');
+ closeButton.type='button';
+ closeButton.className='video-close-button';
+ closeButton.setAttribute('aria-label','Fechar vídeo ampliado');
+ closeButton.textContent='×';
+ player.append(playButton,closeButton);
+ playButton.addEventListener('click',()=>{
+  if(activeVideoPlayer&&activeVideoPlayer!==player)closeExpandedVideo();
+  activeVideoPlayer=player;
+  player.classList.add('is-expanded');
+  document.body.classList.add('video-modal-open');
+  video.controls=true;
+  const playback=video.play();
+  if(playback&&typeof playback.catch==='function')playback.catch(()=>{});
+ });
+ closeButton.addEventListener('click',closeExpandedVideo);
+});
+document.addEventListener('keydown',(event)=>{
+ if(event.key==='Escape'&&activeVideoPlayer)closeExpandedVideo();
+});
+document.addEventListener('fullscreenchange',()=>{
+ if(!document.fullscreenElement&&activeVideoPlayer){
+  // Keep the custom expanded viewer active unless the user closed it explicitly.
+ }
+});
